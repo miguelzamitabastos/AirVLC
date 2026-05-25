@@ -451,6 +451,5 @@ Este proyecto se desarrolla simultáneamente como:
 **¿Preguntas, sugerencias o colaboración?**
 [Abrir issue](https://github.com/miguelzamitabastos/AirVLC/issues) · [Contacto](https://github.com/miguelzamitabastos)
 
-*Hecho con 🧡 a la qualitat de l'aire de València.*
 
 </div>
