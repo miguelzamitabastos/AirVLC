@@ -435,7 +435,7 @@ Ver [`CITATION.cff`](CITATION.cff) para formato Citation File Format.
 
 Este proyecto se desarrolla simultáneamente como:
 
-1. **Trabajo Final de Máster** del programa de Máster en IA y Big Data.
+1. **Proyecto final** del Curso de Especialización en Inteligencia Artificial y Big Data.
 2. **Candidatura a los Premios de Datos Abiertos y Periodismo de Datos del Ayuntamiento de València 2026**, en la categoría **Dades Obertes**.
 
 ### Agradecimientos

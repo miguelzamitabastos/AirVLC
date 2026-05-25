@@ -18,7 +18,7 @@ abstract: >-
 authors:
   - family-names: "Zamit Monsalve"
     given-names: "Miguel"
-    affiliation: "IES Abastos — Máster en Inteligencia Artificial y Big Data"
+    affiliation: "IES Abastos — Curso de Especialización en Inteligencia Artificial y Big Data"
 repository-code: "https://github.com/miguelzamitabastos/AirVLC"
 url: "https://github.com/miguelzamitabastos/AirVLC"
 keywords:

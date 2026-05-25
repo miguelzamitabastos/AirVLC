@@ -24,7 +24,7 @@
 - **Notebook de entrenamiento**: `notebooks/11_v2_Colab_Multitarget.ipynb`
 - **Notebook de validación temporal**: `notebooks/12_walk_forward_cv.ipynb`
 - **Fecha de entrenamiento**: mayo de 2026
-- **Autor del modelo**: Miguel Zamit Monsalve (Máster IA y Big Data, IES Abastos — València)
+- **Autor del modelo**: Miguel Zamit Monsalve (Curso de Especialización en IA y Big Data, IES Abastos — València)
 - **Licencia del modelo**: MIT (código) / CC-BY-4.0 (pesos y métricas)
 - **Cita recomendada**: ver `CITATION.cff` en la raíz del repositorio.
 

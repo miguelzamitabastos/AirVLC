@@ -1,4 +1,4 @@
-# 🏆 Propuesta de Proyecto Final — Máster IA & Big Data
+# 🏆 Propuesta de Proyecto Final — Curso de Especialización IA & Big Data
 
 > **Nota (2026):** El stack local se simplificó: Redis y Node-RED se retiraron de `docker-compose.yml`. La ingesta horaria en producción corre con **GitHub Actions** (`.github/workflows/ingesta.yml`) y scripts en `src/ingestion/`. Este documento conserva la propuesta inicial; las tablas y diagramas reflejan la arquitectura **implementada**.
 
