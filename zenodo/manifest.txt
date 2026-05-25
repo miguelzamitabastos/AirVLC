@@ -1,0 +1,17 @@
+AirVLC Dataset v1.0.0 -- Manifiesto de contenido
+
+Archivos incluidos:
+  master_dataset_colab_v2.csv      (dataset principal preprocesado)
+  README.md                         (documentacion equivalente a dataset_card.md)
+  data_dictionary.csv               (descripcion de columnas)
+  LICENSE                           (texto CC-BY-4.0)
+  walk_forward_results/
+    walk_forward_per_fold.csv       (metricas por fold)
+    walk_forward_aggregated.csv     (metricas agregadas)
+    walk_forward_vs_single_split.csv (comparacion walk-forward vs split unico)
+  notebooks_referenciados.md        (que notebooks del repo AirVLC usan este dataset)
+
+Generado: 2026-05-21
+Version: 1.0.0
+Autor: Miguel Zamit Monsalve
+Licencia: CC-BY-4.0

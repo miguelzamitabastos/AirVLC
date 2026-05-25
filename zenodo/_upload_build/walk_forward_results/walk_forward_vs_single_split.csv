@@ -1,0 +1,4 @@
+target,R² (split único),R² (walk-forward),R² std,MAE (split único),MAE (walk-forward),MAE std,RMSE (split único),RMSE (walk-forward),RMSE std
+no2,0.8397,0.8324,0.0061,3.8648,4.4454,0.6147,5.9141,6.6894,0.8444
+o3,0.8861,0.8923,0.0038,6.2557,6.2073,0.2504,8.8754,8.882,0.3535
+pm25,0.8571,0.8709,0.0144,1.5681,1.8197,0.2677,2.8279,3.2582,0.4007

@@ -1,0 +1,27 @@
+# Metadatos de la memoria oficial AirVLC.
+# Estos campos los consume memoria/generador_memoria.py para construir la portada,
+# el encabezado, el pie de pagina y el nombre del fichero de salida.
+
+titulo: "AirVLC: Sistema Inteligente de Monitorizacion y Prediccion de la Calidad del Aire en Valencia"
+subtitulo: "Memoria del Proyecto de IA & Big Data"
+autor: "Miguel Zamit Monsalve"
+ciclo: "Master en Inteligencia Artificial y Big Data"
+centro: "IES Abastos"
+curso: "Curso 2025/26"
+grupo: "Grupo 8IA"
+fecha: "28 de mayo de 2026"
+tutor: "Vicent Pavel Tortosa Lorenzo"
+
+# Nombre exacto del fichero de salida exigido por las bases del IES Abastos.
+# El generador se encarga de respetar los espacios y los puntos.
+nombre_fichero_ies: "IES Abastos. 2025-26. Proyecto IA & Big Data. 8IA. Zamit Monsalve Miguel"
+
+# Nombre del fichero de la memoria-resumen del concurso (Dia 5).
+nombre_fichero_concurso: "memoria_resumen_concurso_AirVLC"
+
+# Texto del encabezado que se imprime en cada pagina (excepto la portada).
+encabezado: "AirVLC - Memoria del Proyecto de IA & Big Data"
+encabezado_concurso: "AirVLC - Memoria-resumen Premios Datos Abiertos Valencia 2026"
+
+# Texto base del pie de pagina. El generador le anade el numero de pagina.
+pie_pagina_autor: "Miguel Zamit Monsalve"

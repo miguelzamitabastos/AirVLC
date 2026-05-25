@@ -1,0 +1,76 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: airvlc-postgres
+    environment:
+      POSTGRES_USER: airvlc_user
+      POSTGRES_PASSWORD: airvlc_password
+      POSTGRES_DB: airvlc_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/postgres/data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - airvlc_net
+
+  # Datos en volumen Docker (evita AccessDenied/node.lock en WSL con bind mount).
+  # Si prefieres carpeta en repo: monta ./docker/elasticsearch/data y haz
+  # sudo chown -R 1000:1000 docker/elasticsearch/data
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.10.4
+    container_name: airvlc-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false # Para facilitar el desarrollo local inicial
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # Límite de memoria para que el aula (16GB) no sufra
+      - cluster.routing.allocation.disk.threshold_enabled=false # Esto es por problemas de espacio del disco que tengo en clase, si no no haría falta
+    ports:
+      - "9200:9200"
+    volumes:
+      - ./docker/elasticsearch/data:/usr/share/elasticsearch/data
+    restart: unless-stopped
+    networks:
+      - airvlc_net
+
+  # Kibana: ES sin TLS en este compose → usa http, nunca https. Configuración manual:
+  # URL del cluster que ve Kibana (misma red Docker): http://elasticsearch:9200
+  # (no https://localhost:9200: falla protocolo y "localhost" dentro del contenedor no es ES).
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.10.4
+    container_name: airvlc-kibana
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    restart: unless-stopped
+    networks:
+      - airvlc_net
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.10.4
+    container_name: airvlc-logstash
+    environment:
+      - "LS_JAVA_OPTS=-Xms256m -Xmx256m"
+    volumes:
+      - ./docker/logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./docker/logstash/config/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - ./docker/logstash/config/es-template.json:/usr/share/logstash/config/es-template.json:ro
+      - ./docker/logstash/config/es-template-model-comparison.json:/usr/share/logstash/config/es-template-model-comparison.json:ro
+      - ./docker/logstash/pipeline:/usr/share/logstash/pipeline:ro
+      - ./data/raw:/usr/share/logstash/csv-data:ro
+      - ./data/processed:/usr/share/logstash/csv-processed:ro
+    ports:
+      - "5044:5044"
+      - "9600:9600"
+    depends_on:
+      - elasticsearch
+    restart: unless-stopped
+    networks:
+      - airvlc_net
+
+networks:
+  airvlc_net:
+    driver: bridge

@@ -1,0 +1,65 @@
+---
+name: Ingesta Calidad del Aire (GVA + ML)
+
+"on":
+  schedule:
+    - cron: '0 * * * *'  # Se ejecuta en el minuto 0 de cada hora
+  workflow_dispatch:
+
+jobs:
+  actualizar_predicciones:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Clonar el repositorio
+        uses: actions/checkout@v4
+
+      - name: 🐍 Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 📦 Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install "pymongo[srv]"
+
+      # master_dataset_colab_v2.csv no está en git (data/processed/* ignorado).
+      - name: 📂 Preparar dataset maestro base
+        run: |
+          mkdir -p data/processed
+          if [ ! -f data/processed/master_dataset_colab_v2.csv ]; then
+            cp zenodo/_upload_build/master_dataset_colab_v2.csv data/processed/master_dataset_colab_v2.csv
+          fi
+
+      # Paso 1: 6 estaciones canónicas vía GVA RVVCCA + Puerto Valencia vía WAQI
+      # (supplement_missing_canonical_from_waqi dentro de gva_rvvcca_csv_client).
+      # Requiere secrets: MONGO_URI y WAQI_TOKEN.
+      - name: 🌍 1. Ingesta de Datos (GVA + WAQI fallback -> Mongo)
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
+        run: python -m src.ingestion.gva_rvvcca_csv_client
+
+      # Paso 1b: actualiza master_dataset_colab_v2.csv desde Mongo (lags/rolling + bootstrap).
+      # Sin este paso el CSV del repo se queda atrás y la ventana de 24h del LSTM degrada.
+      - name: 📊 1b. Append dataset v2 (Mongo -> CSV en runner)
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          AIRVLC_ALLOW_BOOTSTRAP_RECENT: "1"
+          AIRVLC_BOOTSTRAP_HOURS: "48"
+          AIRVLC_BOOTSTRAP_WHEN_GAP_H: "30"
+        run: python -m src.ml.append_to_dataset_v2
+
+      # Paso 2: predicciones; append + inject_latest_from_mongo (Puerto Valencia vía WAQI).
+      - name: 🧠 2. Predicción ML (CSV actualizado + Mongo -> Mongo)
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+          WAQI_TOKEN: ${{ secrets.WAQI_TOKEN }}
+        run: python -m src.scripts.predict_and_save
+
+      - name: 📈 3. Tracker de fiabilidad (predicciones vs real)
+        env:
+          MONGO_URI: ${{ secrets.MONGO_URI }}
+        run: python -m src.scripts.prediction_tracker --update --window-days 7

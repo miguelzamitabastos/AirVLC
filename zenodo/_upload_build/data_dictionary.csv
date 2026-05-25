@@ -1,0 +1,40 @@
+column_name,type,unit,description
+fecha,datetime,UTC+1,Timestamp horario
+station_name,string,,Nombre de la estacion de la RVVCCA
+pm25,float,ug/m3,Concentracion de PM2.5
+no2,float,ug/m3,Concentracion de NO2
+o3,float,ug/m3,Concentracion de O3
+temperatura,float,C,Temperatura ambiente
+humedad_relativa,float,%,Humedad relativa
+velocidad_viento,float,m/s,Velocidad del viento
+precipitacion,float,mm/h,Precipitacion horaria
+hora_del_dia,int,0-23,Hora del dia
+dia_de_la_semana,int,0-6,Dia de la semana (0=lunes)
+mes,int,1-12,Mes del anno
+is_weekend,int,"{0,1}",1 si sabado o domingo
+is_fallas,int,"{0,1}",1 si fecha esta en periodo de Fallas
+hora_sin,float,"[-1,1]",Codificacion ciclica seno de la hora
+hora_cos,float,"[-1,1]",Codificacion ciclica coseno de la hora
+mes_sin,float,"[-1,1]",Codificacion ciclica seno del mes
+mes_cos,float,"[-1,1]",Codificacion ciclica coseno del mes
+pm25_lag1,float,ug/m3,PM2.5 hace 1 hora
+pm25_lag3,float,ug/m3,PM2.5 hace 3 horas
+pm25_lag6,float,ug/m3,PM2.5 hace 6 horas
+pm25_lag24,float,ug/m3,PM2.5 hace 24 horas
+no2_lag1,float,ug/m3,NO2 hace 1 hora
+no2_lag3,float,ug/m3,NO2 hace 3 horas
+no2_lag6,float,ug/m3,NO2 hace 6 horas
+no2_lag24,float,ug/m3,NO2 hace 24 horas
+o3_lag1,float,ug/m3,O3 hace 1 hora
+o3_lag3,float,ug/m3,O3 hace 3 horas
+o3_lag6,float,ug/m3,O3 hace 6 horas
+o3_lag24,float,ug/m3,O3 hace 24 horas
+pm25_rolling_6h,float,ug/m3,Media movil PM2.5 6h
+pm25_rolling_12h,float,ug/m3,Media movil PM2.5 12h
+pm25_rolling_24h,float,ug/m3,Media movil PM2.5 24h
+no2_rolling_6h,float,ug/m3,Media movil NO2 6h
+no2_rolling_12h,float,ug/m3,Media movil NO2 12h
+no2_rolling_24h,float,ug/m3,Media movil NO2 24h
+o3_rolling_6h,float,ug/m3,Media movil O3 6h
+o3_rolling_12h,float,ug/m3,Media movil O3 12h
+o3_rolling_24h,float,ug/m3,Media movil O3 24h

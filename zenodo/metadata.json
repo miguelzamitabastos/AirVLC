@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "AirVLC Dataset: Calidad del aire de Valencia (2016-2021), preprocesado para prediccion multitarget",
+    "upload_type": "dataset",
+    "publication_date": "2026-05-21",
+    "description": "<p>Dataset horario preprocesado de calidad del aire de la ciudad de Valencia, derivado del historico oficial publicado por el Ajuntament de Valencia en su Portal de Datos Abiertos (CKAN VLCi). Incluye los tres contaminantes principales (PM2.5, NO2, O3), variables meteorologicas, codificacion ciclica de calendario, features autorregresivas (lags 1/3/6/24h, rolling means 6/12/24h) y la flag especifica del periodo de Fallas de Valencia.</p><p>Cubre las siete estaciones canonicas de la RVVCCA del municipio de Valencia y comprende registros horarios desde 2016-01-02 hasta 2021-12-31, fecha de la ultima actualizacion del dataset oficial.</p><p>Generado en el contexto del proyecto AirVLC, presentado a los Premis de Dades Obertes i Periodisme de Dades de l'Ajuntament de Valencia 2026 (categoria Dades Obertes).</p>",
+    "creators": [
+      {
+        "name": "Zamit Monsalve, Miguel",
+        "affiliation": "IES Abastos -- Master en Inteligencia Artificial y Big Data"
+      }
+    ],
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "air-quality",
+      "valencia",
+      "open-data",
+      "deep-learning",
+      "lstm",
+      "time-series",
+      "smart-city",
+      "rvvcca",
+      "public-health",
+      "feature-engineering"
+    ],
+    "language": "spa",
+    "doi": "10.5281/zenodo.20285646",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/miguelzamitabastos/AirVLC",
+        "relation": "isSupplementTo",
+        "resource_type": "software",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://opendata.vlci.valencia.es/dataset/hourly-air-quality-data-since-2016",
+        "relation": "isDerivedFrom",
+        "resource_type": "dataset",
+        "scheme": "url"
+      }
+    ],
+    "communities": [],
+    "notes": "Producto de TFM del Master en IA y Big Data del IES Abastos (curso 2025-2026). Presentado a los Premis Dades Obertes de l'Ajuntament de Valencia 2026."
+  }
+}

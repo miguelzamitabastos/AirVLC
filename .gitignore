@@ -1,0 +1,98 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+
+# Data files (we do not commit large datasets)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Docker volumes and local data
+docker/data/
+docker/elasticsearch/data/
+docker/mongodb/data/
+docker/postgres/data/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+*.log
+
+# Audio files
+*.mp3
+*.wav
+
+# Test files
+test_data/
+test_results/
+test_logs/
+test_reports/
+test_screenshots/
+test_videos/
+test_audio/
+test_documents/
+test_code/
+test_configs/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+dist-info/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Flutter test files
+app/coverage/
+app/.dart_tool/
+app/.flutter-plugins
+app/.packages
+
+memoria/
+data/logs/
+zenodo/*.zip
+video-demo/
