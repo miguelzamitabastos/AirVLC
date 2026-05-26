@@ -1,63 +1,3 @@
-# 🏆 Propuesta de Proyecto Final — Curso de Especialización IA & Big Data
-
-> **Nota (2026):** El stack local se simplificó: Redis y Node-RED se retiraron de `docker-compose.yml`. La ingesta horaria en producción corre con **GitHub Actions** (`.github/workflows/ingesta.yml`) y scripts en `src/ingestion/`. Este documento conserva la propuesta inicial; las tablas y diagramas reflejan la arquitectura **implementada**.
-
-## Contexto
-
-Proyecto individual para el curso de especialización en IA y Big Data (IES Abastos). Plazo: **27 abril → 25 mayo** (memoria) / **28 mayo** (presentación). Requisito clave: usar contenidos de **todos los módulos** del curso y basarse en datos de [OpenData Valencia](https://opendata.vlci.valencia.es/).
-
----
-
-## 1. Análisis de Datasets Candidatos
-
-He explorado las 294 datasets del portal. Estos son los **5 finalistas**, evaluados por riqueza de datos, potencial de IA, cobertura de asignaturas y viabilidad para 1 persona en 1 mes:
-
-| # | Dataset | Formato | Volumen | Potencial IA | Cobertura Módulos | Viabilidad 1 mes |
-|---|---------|---------|---------|-------------|-------------------|-----------------|
-| 🥇 | **Calidad del Aire (horario, 2016+)** | CSV | ~500K+ filas, 22 parámetros, 10 estaciones | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| 🥈 | ValenBisi Disponibilidad | JSON/GeoJSON (tiempo real) | ~280 estaciones, actualización cada 10min | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐ |
-| 🥉 | Intensidad Tráfico (espiras) | GeoJSON/WFS | ~600 puntos medida, intensidad horaria | ⭐⭐⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐ |
-| 4 | Quejas y Sugerencias | CSV | Desde 2020, por distritos/barrios | ⭐⭐⭐ | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
-| 5 | Sensor Ruido Russafa (diario) | CSV | Datos diarios, 1 sensor | ⭐⭐ | ⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
-
----
-
-## 2. Dataset Elegido: 🥇 Calidad del Aire
-
-> [!IMPORTANT]
-> **Dataset**: [Dades horaris qualitat de l'aire desde 2016](https://opendata.vlci.valencia.es/dataset/hourly-air-quality-data-since-2016)
-> 
-> **¿Por qué este y no otro?** Es el dataset con mayor riqueza y profundidad del portal. Combina series temporales (ideal para LSTM), múltiples variables numéricas (ideal para CNN 1D y modelos predictivos), datos geoespaciales (10 estaciones con coordenadas), y un tema de impacto social (salud pública y smart cities).
-
-### Datos disponibles
-
-- **Estaciones**: Av. França, Bulevard Sud, Molí del Sol, Pista Silla, Politècnic, Vivers, Centre, Conselleria Meteo, Natzaret Meteo, Port València
-- **Parámetros de contaminación**: PM1, PM2.5, PM10, NO, NO₂, NOx, O₃, SO₂, CO, NH₃, C₇H₈ (tolueno), C₆H₆ (benceno), C₈H₁₀ (xileno)
-- **Parámetros meteorológicos**: Velocidad/dirección viento, temperatura, humedad, presión, radiación solar, precipitación, vel. máxima viento
-- **Ruido**: Nivel sonoro
-- **Temporalidad**: Datos horarios desde 2016 → millones de registros
-- **Formato**: CSV descargable directamente
-
-### ¿Por qué marca la diferencia frente a otros proyectos?
-
-1. **No es el típico Valenbisi** — La mayoría de compañeros elegirán bicicletas o tráfico porque está sugerido en el PDF
-2. **Impacto social real** — La calidad del aire es un tema de salud pública con relevancia post-COVID
-3. **Datos multi-dimensionales** — 22 parámetros × 10 estaciones × datos horarios = dataset masivo y rico
-4. **Permite cruzar con datos externos** — Se puede enriquecer con meteo (OpenWeather) y tráfico vía web scraping
-5. **Las predicciones tienen valor real** — Un sistema que alerte de picos de contaminación tiene aplicación directa
-
----
-
-## 3. Título del Proyecto
-
-> # **AirVLC — Sistema Inteligente de Monitorización y Predicción de la Calidad del Aire en València**
-
-Subtítulo: *Plataforma de análisis, predicción y alerta basada en IA con datos abiertos de la Red de Vigilancia Atmosférica*
-
----
-
-## 4. Arquitectura Técnica — Mapping por Asignatura
-
 ### Diagrama de Arquitectura
 
 ```mermaid
@@ -112,7 +52,7 @@ graph TB
 
 ---
 
-## 5. Objetivos del Proyecto
+## Objetivos del Proyecto
 
 1. **Ingestar y almacenar** datos históricos de calidad del aire de València (2016–actualidad) desde OpenData, enriqueciéndolos con datos meteorológicos externos
 2. **Analizar y visualizar** patrones de contaminación por estación, hora, día y estación del año mediante dashboards interactivos (Kibana + PowerBI)
@@ -121,54 +61,9 @@ graph TB
 5. **Crear un asistente vocal** que informe sobre la calidad del aire actual y predicha mediante NLP + TTS/ASR (AWS)
 6. **Desplegar** todo el sistema como microservicios dockerizados con CI/CD
 
----
 
-## 6. Propuesta de Índice para la Memoria (≤30 páginas)
 
-```
-1. Identificación y objetivos del proyecto
-   1.1. Motivación y contexto (Smart Cities, salud pública)
-   1.2. Objetivos generales y específicos
-   1.3. Alcance del proyecto
-
-2. Diseño del proyecto
-   2.1. Arquitectura del sistema (diagrama de capas)
-   2.2. Tecnologías utilizadas
-   2.3. Fuentes de datos
-   2.4. Flujo de trabajo / procesamiento de datos
-
-3. Desarrollo del proyecto
-   3.1. Ingesta de datos (Logstash + GitHub Actions + Web Scraping)
-   3.2. Almacenamiento (PostgreSQL + MongoDB + Elasticsearch)
-   3.3. Análisis exploratorio de datos (EDA)
-   3.4. Preprocesado y Feature Engineering
-   3.5. Modelos de IA
-       3.5.1. LSTM — Predicción de series temporales
-       3.5.2. CNN 1D — Detección de patrones
-       3.5.3. Transformers — Clasificación de alertas
-   3.6. Servicios NLP/NLU/TTS/ASR (AWS)
-   3.7. API Flask y despliegue (Docker + CI/CD)
-   3.8. Visualización (Kibana + PowerBI)
-
-4. Evaluación y resultados
-   4.1. Métricas de los modelos
-   4.2. Comparativa de modelos
-   4.3. Resultados de los dashboards
-
-5. Conclusiones y trabajo futuro
-
-6. Referencias
-
-Anexos
-   A. Configuración Docker (docker-compose.yml, Dockerfiles)
-   B. Configuración ELK (elasticsearch.yml, kibana.yml, logstash.conf)
-   C. Workflow de ingesta (`.github/workflows/ingesta.yml`)
-   D. Notebooks (EDA, entrenamiento)
-```
-
----
-
-## 7. Calendario de Trabajo (4 semanas)
+## Calendario de Trabajo (4 semanas)
 
 > [!NOTE]
 > Calendario realista para 1 persona. Cada semana tiene un entregable claro.
@@ -225,22 +120,6 @@ Anexos
 | **Dom 25** | **📤 ENTREGA MEMORIA** |
 
 **🎯 Entregable S4**: Memoria completa + presentación + código empaquetado
-
----
-
-## 8. Elementos que Marcan la Diferencia (nivel concurso)
-
-| Aspecto | Lo que haría un proyecto "normal" | Lo que hace AirVLC |
-|---------|----------------------------------|---------------------|
-| **Datos** | Un solo CSV cargado a mano | Pipeline automatizado con múltiples fuentes (OpenData + OpenWeather + scraping) |
-| **Almacenamiento** | Solo PostgreSQL | Arquitectura políglota: PostgreSQL + MongoDB + Elasticsearch |
-| **IA** | Una regresión lineal | LSTM + CNN 1D + Transformers con comparativa de métricas |
-| **Visualización** | Gráficos matplotlib | Kibana dashboards interactivos + PowerBI + mapa web |
-| **Interacción** | Nada | Asistente de voz con NLP/TTS/ASR |
-| **Infraestructura** | Scripts sueltos | Docker Compose + CI/CD con GitHub Actions |
-| **Documentación** | Mínima | Memoria profesional con arquitectura, métricas y anexos completos |
-
----
 
 
 ## Fuentes de Datos
